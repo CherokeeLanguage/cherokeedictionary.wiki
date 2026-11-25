@@ -10,7 +10,7 @@ stack host, the env file, and verification.
 
 ## Pre-requisite: a provisioned account on the stack host
 
-The deploy target is **vhost-58.cherokeedictionary.net** (the prod
+The deploy target is **<stack-host>** (the prod
 serving host — see the repo's
 [SOP.md](https://github.com/CherokeeLanguage/cherokeedictionary/blob/main/SOP.md)
 Host-roles section). Your account there must be provisioned with:
@@ -34,14 +34,14 @@ Windows, `ssh-keygen` ships with the OpenSSH client / Git Bash.
 ## 2. Authorize the key on the stack host (ssh-copy-id)
 
 ```sh
-ssh-copy-id <deploy-user>@vhost-58.cherokeedictionary.net
+ssh-copy-id <deploy-user>@<stack-host>
 ```
 
-`<deploy-user>` is **your provisioned account name on vhost-58** (ask
+`<deploy-user>` is **your provisioned account name on the stack host** (ask
 whoever provisions the account). `ssh-copy-id` appends your public key
 to the host's `~/.ssh/authorized_keys`; it will ask for the password one
 last time. If a different key name is wanted, use:
-`ssh-copy-id -i ~/.ssh/<key>.pub <deploy-user>@vhost-58.cherokeedictionary.net`
+`ssh-copy-id -i ~/.ssh/<key>.pub <deploy-user>@<stack-host>`
 
 ## 3. Create the operator env file
 
@@ -58,7 +58,7 @@ Normal per-operator home is location 2:
 mkdir -p ~/.config/cherokeedictionary
 cp /path/to/cherokeedictionary/deploy-stack.env.example ~/.config/cherokeedictionary/deploy.env
 chmod 600 ~/.config/cherokeedictionary/deploy.env
-# edit: STACK_HOST=<deploy-user>@vhost-58.cherokeedictionary.net
+# edit: STACK_HOST=<deploy-user>@<stack-host>
 ```
 
 The file is plain `KEY=value` shell. `STACK_HOST` is required; the
